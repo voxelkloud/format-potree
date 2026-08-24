@@ -1,6 +1,6 @@
 {
   "name": "@voxelkloud/format-potree",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Potree v2 driver for voxelkloud: metadata.json/hierarchy.bin/octree.bin over HTTP Range requests.",
   "license": "MIT",
   "keywords": [
