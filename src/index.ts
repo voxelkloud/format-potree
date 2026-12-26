@@ -84,12 +84,3 @@ export type {
   PotreeWarning,
   PotreeWarningCode,
 } from "./types.js";
-
-// The renderer's tests still import these three under their old names. They go
-// away before 1.0, once those do.
-/** @deprecated Renamed to {@link parsePotreeSource}. */
-export { parsePotreeSource as parsePointCloudSource } from "./parse.js";
-/** @deprecated Renamed to {@link PotreeSource}. */
-export type { PotreeSource as PointCloudSource } from "./types.js";
-/** @deprecated Renamed to {@link PotreeHierarchy}. */
-export type { PotreeHierarchy as PointCloudHierarchy } from "./hierarchy-types.js";
