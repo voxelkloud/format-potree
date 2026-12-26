@@ -1,7 +1,7 @@
 # Third-party notices
 
-`@voxelkloud/loader` vendors one third-party component. It is reachable
-only through the `@voxelkloud/loader/brotli` subpath and is never imported
+`@voxelkloud/format-potree` vendors one third-party component. It is reachable
+only through the `@voxelkloud/format-potree/brotli` subpath and is never imported
 by the main entry point.
 
 ## Brotli reference decoder

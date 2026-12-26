@@ -91,7 +91,7 @@ export function resetBrotliCascade(): void {
  *
  * The decompressor is resolved in three tiers: a caller-supplied `decompress`,
  * then Node's `zlib.brotliDecompressSync`, then `DecompressionStream("brotli")`.
- * A fourth tier — the vendored JS decoder at `@voxelkloud/loader/brotli` — is
+ * A fourth tier — the vendored JS decoder at `@voxelkloud/format-potree/brotli` — is
  * NEVER auto-imported: pulling 66 KB gzipped of third-party code in on the first
  * BROTLI node would satisfy the zero-dependency constraint in the letter while
  * violating it in spirit, and it breaks under a strict CSP.
@@ -113,8 +113,9 @@ export async function decompressNodeBytes(
       "brotli-unavailable",
       `This point cloud is BROTLI-encoded and no brotli decompressor is ` +
         `available in this environment. Pass one:\n\n` +
-        `  const { brotliDecompress } = await import("@voxelkloud/loader/brotli");\n` +
-        `  await loadPointData(source, node, { decompress: brotliDecompress });\n`,
+        `  const { brotliDecompress } = await import("@voxelkloud/format-potree/brotli");\n` +
+        `  createPointCloudView({ canvas, decompress: brotliDecompress });\n\n` +
+        `or hand the same \`decompress\` to openPoints() or loadPointData().\n`,
       { url: layout.sourceId },
     );
   }

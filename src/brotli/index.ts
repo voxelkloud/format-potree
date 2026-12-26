@@ -1,4 +1,4 @@
-// The `@voxelkloud/loader/brotli` entry point.
+// The `@voxelkloud/format-potree/brotli` entry point.
 //
 // Deliberately a SEPARATE subpath, never imported by the main entry point,
 // statically or dynamically. A BROTLI-encoded cloud on an engine without native
@@ -9,7 +9,7 @@
 // fail under a strict CSP.
 //
 // ```ts
-// const { brotliDecompress } = await import("@voxelkloud/loader/brotli");
+// const { brotliDecompress } = await import("@voxelkloud/format-potree/brotli");
 // await loadPointData(source, node, { decompress: brotliDecompress });
 // ```
 

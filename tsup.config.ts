@@ -5,7 +5,7 @@ export default defineConfig({
     "src/index.ts",
     // Separate entry points, not bundled into the main one:
     // - brotli/index.ts carries the ~216 KB vendored decoder and is reached
-    //   only through the "@voxelkloud/loader/brotli" subpath.
+    //   only through the "@voxelkloud/format-potree/brotli" subpath.
     // - the two #brotli-native branches are resolved by the runtime's
     //   "imports" condition, so they must exist as standalone files.
     "src/brotli/index.ts",

@@ -50,5 +50,11 @@ supplied. Resolution is tiered — injected, then Node's `zlib`, then
 `DecompressionStream` — and the vendored reference decoder is opt-in behind the
 `@voxelkloud/format-potree/brotli` subpath and never auto-imported.
 
+```ts
+const { brotliDecompress } = await import("@voxelkloud/format-potree/brotli");
+
+createPointCloudView({ canvas, decompress: brotliDecompress });
+```
+
 MIT. This package vendors the Brotli Authors' reference decoder; see
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).

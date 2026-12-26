@@ -179,7 +179,7 @@ export interface LoadPointDataOptions extends PointDataOptions {
    * the one-line fix named in the `"brotli-unavailable"` message:
    *
    * ```ts
-   * const { brotliDecompress } = await import("@voxelkloud/loader/brotli");
+   * const { brotliDecompress } = await import("@voxelkloud/format-potree/brotli");
    * await loadPointData(source, node, { decompress: brotliDecompress });
    * ```
    */
