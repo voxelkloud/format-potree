@@ -56,5 +56,14 @@ const { brotliDecompress } = await import("@voxelkloud/format-potree/brotli");
 createPointCloudView({ canvas, decompress: brotliDecompress });
 ```
 
+## Positions in older BROTLI clouds
+
+PotreeConverter builds from before July 2026 write every position of a
+`--encoding BROTLI` cloud one `scale` step too high on each axis: 1 cm at a
+scale of 0.01. Later builds do not, and both call themselves version `2.0`, so
+nothing in the files says which one you have and this driver reads them as
+written. If the last step matters, convert again with a current build or use the
+default encoding, which was never affected.
+
 MIT. This package vendors the Brotli Authors' reference decoder; see
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
