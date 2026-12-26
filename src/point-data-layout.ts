@@ -2,7 +2,7 @@ import { POINT_ATTRIBUTE_TYPE_SIZE, UNDECODABLE_ATTRIBUTE_TYPES } from "@voxelkl
 import type { PointAttributeTypeName, Vec3 } from "@voxelkloud/core";
 import { fail } from "@voxelkloud/core";
 import type { GpuVertexFormat, OriginPolicy, PointDataOptions, PointFieldPlan, PointRecordLayout, PositionFormat, ScalarLane } from "./point-data-types.js";
-import type { PointCloudSource, PotreeWarning, PointCloudWarningCode } from "./types.js";
+import type { PotreeSource, PotreeWarning, PotreeWarningCode } from "./types.js";
 import type { PointAttribute } from "@voxelkloud/core";
 
 /** BROTLI stores positions as a 16-byte morton record, not 3 int32. */
@@ -73,13 +73,13 @@ const BYTES_FOR_OUT: Record<OutKind, number> = {
  * @throws {VoxelkloudError} `"unsupported-encoding"`, `"unsupported-attribute"`.
  */
 export function createPointLayout(
-  source: PointCloudSource,
+  source: PotreeSource,
   options: PointDataOptions = {},
 ): PointRecordLayout {
   const warnings: PotreeWarning[] = [];
-  const emitted = new Set<PointCloudWarningCode>();
+  const emitted = new Set<PotreeWarningCode>();
   const warn = (
-    code: PointCloudWarningCode,
+    code: PotreeWarningCode,
     path: string,
     message: string,
   ): void => {
@@ -309,7 +309,7 @@ function brotliWidth(a: PointAttribute): number {
 function colorShift(
   attribute: PointAttribute,
   colorFormat: "unorm8" | "native",
-  warn: (c: PointCloudWarningCode, p: string, m: string) => void,
+  warn: (c: PotreeWarningCode, p: string, m: string) => void,
 ): 0 | 8 {
   if (attribute.type !== "uint8" && attribute.type !== "uint16") {
     warn(
@@ -347,11 +347,11 @@ function laneFor(
 }
 
 function resolveSelection(
-  source: PointCloudSource,
+  source: PotreeSource,
   position: PointAttribute,
   color: PointAttribute | undefined,
   options: PointDataOptions,
-  warn: (c: PointCloudWarningCode, p: string, m: string) => void,
+  warn: (c: PotreeWarningCode, p: string, m: string) => void,
 ): Set<string> {
   const wanted = options.attributes;
   const out = new Set<string>([position.name]);

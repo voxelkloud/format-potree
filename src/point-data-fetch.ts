@@ -4,7 +4,7 @@
 import { VoxelkloudError } from "@voxelkloud/core";
 import { isAbort } from "./hierarchy-fetch.js";
 import type { NodeBytes, PointNodeRef } from "./point-data-types.js";
-import type { PointCloudSource } from "./types.js";
+import type { PotreeSource } from "./types.js";
 
 const DEFAULT_MAX_NODE_BYTES = 64 * 1024 * 1024;
 
@@ -34,7 +34,7 @@ function parseContentRangeTotal(header: string | null): number | undefined {
  *   `"range-request-unsupported"`, `"decode-error"`.
  */
 export async function fetchNodeBytes(
-  source: PointCloudSource,
+  source: PotreeSource,
   node: PointNodeRef,
   options: FetchNodeBytesOptions = {},
 ): Promise<NodeBytes> {

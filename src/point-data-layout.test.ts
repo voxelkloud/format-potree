@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fixtureSource, loadFixtureJson } from "./__fixtures__/index.js";
 import { FAKE_URLS } from "./__fixtures__/index.js";
 import { isVoxelkloudError } from "@voxelkloud/core";
-import { parsePointCloudSource } from "./parse.js";
+import { parsePotreeSource } from "./parse.js";
 import { createPointLayout } from "./point-data-layout.js";
 
 function expectFatal(fn: () => unknown, code: string) {
@@ -125,7 +125,7 @@ describe("layout: selection", () => {
       min: [0],
       max: [1],
     });
-    const source = parsePointCloudSource(json, FAKE_URLS);
+    const source = parsePotreeSource(json, FAKE_URLS);
 
     expectFatal(
       () => createPointLayout(source, { attributes: ["big"] }),
@@ -230,7 +230,7 @@ describe("layout: frame and warnings", () => {
     const json = loadFixtureJson("autzen");
     json["scale"] = [1e-7, 1e-7, 1e-7];
     const layout = createPointLayout(
-      parsePointCloudSource(json, FAKE_URLS),
+      parsePotreeSource(json, FAKE_URLS),
     );
     const w = layout.warnings.find(
       (x) => x.code === "position-precision-degraded",
@@ -243,7 +243,7 @@ describe("layout: frame and warnings", () => {
     const json = loadFixtureJson("synthetic");
     json["encoding"] = "LZ4";
     // Task 2 only warns; Task 4 is where it becomes fatal.
-    const source = parsePointCloudSource(json, FAKE_URLS);
+    const source = parsePotreeSource(json, FAKE_URLS);
     expect(source.warnings.map((w) => w.code)).toContain("unknown-encoding");
     expectFatal(() => createPointLayout(source), "unsupported-encoding");
   });

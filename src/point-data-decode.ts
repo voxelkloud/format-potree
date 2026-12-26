@@ -3,7 +3,7 @@ import { fail } from "@voxelkloud/core";
 import { decodeMortonColor, decodeMortonPosition } from "./point-data-morton.js";
 import type { MortonTriple } from "./point-data-morton.js";
 import type { DecodedArray, DecodedAttribute, DecodedColors, DecodedPointData, PointDataRequest, PointFieldPlan, PointNodeRef, PointPositionFrame, PointRecordLayout } from "./point-data-types.js";
-import type { PointCloudSource } from "./types.js";
+import type { PotreeSource } from "./types.js";
 
 /** Half a float32 ULP at magnitude `v`. */
 function halfUlp32(v: number): number {
@@ -62,7 +62,7 @@ export function createPointDataRequest(
  */
 export function decodePointData(
   request: PointDataRequest,
-  source?: PointCloudSource,
+  source?: PotreeSource,
 ): DecodedPointData {
   const { layout, node, origin } = request;
   const numPoints = node.numPoints;

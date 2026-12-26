@@ -13,11 +13,11 @@ import type { ChildIndex } from "@voxelkloud/core";
 import { fail } from "@voxelkloud/core";
 import { EMPTY_CHILDREN, Node, makeChildNode } from "./hierarchy-node.js";
 import type { HierarchyChildren } from "./hierarchy-types.js";
-import type { PointCloudSource, PointCloudWarningCode } from "./types.js";
+import type { PotreeSource, PotreeWarningCode } from "./types.js";
 
 /** Everything the parser is allowed to touch on the owning hierarchy. */
 export interface ParseContext {
-  readonly source: PointCloudSource;
+  readonly source: PotreeSource;
   /** The live node array. Named `nodeList` because the public hierarchy
    *  exposes `nodes()` as an iterator method. */
   readonly nodeList: Node[];
@@ -27,7 +27,7 @@ export interface ParseContext {
   knownPoints: number;
   maxLevel: number;
   chunksParsed: number;
-  warn(code: PointCloudWarningCode, path: string, message: string): void;
+  warn(code: PotreeWarningCode, path: string, message: string): void;
   /** Per-hierarchy scratch, grown to the largest chunk seen. */
   scratch: Scratch | undefined;
 }

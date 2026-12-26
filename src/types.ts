@@ -1,5 +1,5 @@
 import type { BoundingBox, PointCloudSourceBase, PointCloudWarning } from "@voxelkloud/core";
-import type { PointCloudMetadata } from "./metadata.js";
+import type { PotreeMetadata } from "./metadata.js";
 
 
 /**
@@ -7,7 +7,7 @@ import type { PointCloudMetadata } from "./metadata.js";
  * and never re-derive anything. Plain strings, so they are JSON-serialisable,
  * structured-cloneable, and already the type `fetch` wants.
  */
-export interface PointCloudUrls {
+export interface PotreeUrls {
   /** Directory URL. Always ends with `/`. Query and fragment stripped. */
   readonly base: string;
   readonly metadata: string;
@@ -140,9 +140,6 @@ export type PotreeWarningCode =
    */
   | "unverified-brotli-attribute";
 
-/** @deprecated Renamed to {@link PotreeWarningCode}. */
-export type PointCloudWarningCode = PotreeWarningCode;
-
 /** The neutral warning shape, narrowed to this format's codes. */
 export type PotreeWarning = PointCloudWarning<PotreeWarningCode>;
 
@@ -158,14 +155,14 @@ export type PotreeWarning = PointCloudWarning<PotreeWarningCode>;
  * posts the ArrayBuffer plus `attributes`, `bytesPerPoint` and
  * `metadata.scale`/`offset`.
  */
-export interface PointCloudSource extends PointCloudSourceBase {
+export interface PotreeSource extends PointCloudSourceBase {
   /**
    * The validated, defaulted manifest. Reach through this for `points`,
    * `spacing`, `scale`, `offset`, `boundingBox`, `hierarchy.firstChunkSize`,
    * `encoding`, `projection`, `name`. Not duplicated onto this object.
    */
-  readonly metadata: PointCloudMetadata;
-  readonly urls: PointCloudUrls;
+  readonly metadata: PotreeMetadata;
+  readonly urls: PotreeUrls;
   /**
    * Sum of every attribute's `byteSize`: the per-point record stride.
    *

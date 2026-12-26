@@ -15,10 +15,10 @@ import {
 import { isVoxelkloudError } from "@voxelkloud/core";
 import { createHierarchy } from "./hierarchy.js";
 import type { FixtureName } from "./__fixtures__/index.js";
-import type { HierarchyNode, PointCloudHierarchy } from "./hierarchy-types.js";
+import type { HierarchyNode, PotreeHierarchy } from "./hierarchy-types.js";
 
 /** A fully expanded tree over the vendored bytes, with zero I/O. */
-async function expanded(name: FixtureName): Promise<PointCloudHierarchy> {
+async function expanded(name: FixtureName): Promise<PotreeHierarchy> {
   const h = createHierarchy(fixtureSource(name), {
     buffer: loadFixtureHierarchy(name),
   });
@@ -207,7 +207,7 @@ describe("hierarchy: golden invariants over real converter output", () => {
     for (const n of h.nodes()) {
       const half =
         0.5 * Math.hypot(n.maxX - n.minX, n.maxY - n.minY, n.maxZ - n.minZ);
-      expect(h.radiusAt(n.level)).toBeCloseTo(half, 9);
+      expect(h.boundingRadiusAt(n.level)).toBeCloseTo(half, 9);
     }
   });
 
@@ -264,7 +264,7 @@ describe("hierarchy: golden invariants over real converter output", () => {
           { numPoints: 0, byteSize: 0 },
         ]);
         const h = createHierarchy(patched, { buffer: toArrayBuffer(bytes) });
-        const patched2 = h as PointCloudHierarchy;
+        const patched2 = h as PotreeHierarchy;
         void patched2;
         const tree = createHierarchy(
           {

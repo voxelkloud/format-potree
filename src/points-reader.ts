@@ -15,7 +15,7 @@ import type {
 } from "@voxelkloud/core";
 import { createPointLayout } from "./point-data-layout.js";
 import { loadPointData } from "./point-data.js";
-import type { PointCloudSource } from "./types.js";
+import type { PotreeSource } from "./types.js";
 import type { PointRecordLayout } from "./point-data-types.js";
 
 /** A Potree reader also exposes the record layout it planned. */
@@ -31,7 +31,7 @@ export interface PotreePointReader extends PointReader {
  * every node request.
  */
 export function openPotreePoints(
-  source: PointCloudSource,
+  source: PotreeSource,
   options: OpenPointsOptions = {},
 ): PotreePointReader {
   const layout = createPointLayout(source, options);

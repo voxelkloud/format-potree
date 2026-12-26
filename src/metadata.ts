@@ -36,7 +36,7 @@ export interface HierarchyMetadata {
  * validation, and every reference client branches only on `=== "BROTLI"`. An
  * unrecognised value must parse (with a warning), not fail.
  */
-export type PointCloudEncoding =
+export type PotreeEncoding =
   | "DEFAULT"
   | "BROTLI"
   | "UNCOMPRESSED"
@@ -46,7 +46,7 @@ export type PointCloudEncoding =
  * The validated, defaulted Potree v2 manifest — everything except the
  * attribute list.
  */
-export interface PointCloudMetadata {
+export interface PotreeMetadata {
   /**
    * `"2.0"` in both fixtures. Never read by any reference client (format
    * dispatch there is by filename). Defaults to `""` when absent.
@@ -92,8 +92,8 @@ export interface PointCloudMetadata {
    *
    * NOT the tight extent of the data: in the real fixture the cube is
    * 4655.510000000009 on all three axes while the true Z extent is 209.12, a
-   * 22x overshoot. See `PointCloudSource.tightBoundingBox`.
+   * 22x overshoot. See `PotreeSource.tightBoundingBox`.
    */
   readonly boundingBox: BoundingBox;
-  readonly encoding: PointCloudEncoding;
+  readonly encoding: PotreeEncoding;
 }

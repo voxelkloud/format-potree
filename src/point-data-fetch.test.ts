@@ -6,7 +6,7 @@ import {
   loadFixtureOctree,
 } from "./__fixtures__/index.js";
 import { isVoxelkloudError } from "@voxelkloud/core";
-import { parsePointCloudSource } from "./parse.js";
+import { parsePotreeSource } from "./parse.js";
 import { fetchNodeBytes } from "./point-data-fetch.js";
 import type { PointNodeRef } from "./point-data-types.js";
 
@@ -14,7 +14,7 @@ const octreeBytes = () =>
   new Uint8Array(loadFixtureOctree("autzen.r604421"));
 
 function sourceWith(fetch: ReturnType<typeof makeTransport>["fetch"]) {
-  return parsePointCloudSource(loadFixtureJson("autzen"), FAKE_URLS, { fetch });
+  return parsePotreeSource(loadFixtureJson("autzen"), FAKE_URLS, { fetch });
 }
 
 function nodeAt(byteOffset: number, byteSize: number): PointNodeRef {
@@ -137,7 +137,7 @@ describe("fetchNodeBytes", () => {
   it("merges the Range header without dropping the caller's auth", async () => {
     const t = makeTransport(octreeBytes());
     let seen: Headers | undefined;
-    const source = parsePointCloudSource(loadFixtureJson("autzen"), FAKE_URLS, {
+    const source = parsePotreeSource(loadFixtureJson("autzen"), FAKE_URLS, {
       fetch: (url, init) => {
         seen = new Headers(init?.headers);
         return t.fetch(url, init);

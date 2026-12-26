@@ -6,10 +6,10 @@ import {
   mutate,
 } from "./__fixtures__/index.js";
 import { isVoxelkloudError } from "@voxelkloud/core";
-import { parsePointCloudSource } from "./parse.js";
-import type { PointCloudWarningCode } from "./types.js";
+import { parsePotreeSource } from "./parse.js";
+import type { PotreeWarningCode } from "./types.js";
 
-const parse = (json: unknown) => parsePointCloudSource(json, FAKE_URLS);
+const parse = (json: unknown) => parsePotreeSource(json, FAKE_URLS);
 
 /** Assert a throw, returning the narrowed error. */
 function expectThrows(fn: () => unknown, code: string, path?: string) {
@@ -24,7 +24,7 @@ function expectThrows(fn: () => unknown, code: string, path?: string) {
   throw new Error(`expected a ${code} error`);
 }
 
-const codes = (w: readonly { code: PointCloudWarningCode }[]) =>
+const codes = (w: readonly { code: PotreeWarningCode }[]) =>
   w.map((x) => x.code);
 
 describe("parse: golden path", () => {

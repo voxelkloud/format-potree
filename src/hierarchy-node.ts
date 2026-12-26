@@ -3,7 +3,7 @@
 
 import type { ChildIndex } from "@voxelkloud/core";
 import type { HierarchyChildren, HierarchyChunkRef, HierarchyFailure, HierarchyNode, HierarchyNodeState } from "./hierarchy-types.js";
-import type { PointCloudSource } from "./types.js";
+import type { PotreeSource } from "./types.js";
 
 /**
  * The single frozen all-undefined tuple shared by every childless node — 3525
@@ -96,7 +96,7 @@ export class Node implements HierarchyNode {
  *   world that only avoids a TypeError because of unmarked statement ordering.
  * - nothing is fired un-awaited.
  */
-export function makeRootNode(source: PointCloudSource): Node {
+export function makeRootNode(source: PotreeSource): Node {
   const { min, max } = source.metadata.boundingBox;
   const root = new Node(
     0,

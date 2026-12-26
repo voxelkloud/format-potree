@@ -97,7 +97,7 @@ export interface PointFieldPlan {
  *
  * PLAIN DATA and structured-cloneable: post it to a worker once, cache it there
  * by `sourceId`, and every subsequent message is just bytes plus a
- * {@link PointNodeRef}. Deliberately contains no `PointCloudSource` (its
+ * {@link PointNodeRef}. Deliberately contains no `PotreeSource` (its
  * `transport.fetch` is a function, so structured clone throws) and no
  * `HierarchyNode` (cyclic).
  */

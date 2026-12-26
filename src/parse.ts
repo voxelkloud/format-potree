@@ -1,8 +1,8 @@
 import { POINT_ATTRIBUTE_TYPE_SIZE, UNDECODABLE_ATTRIBUTE_TYPES, crsFromString, isPointAttributeTypeName } from "@voxelkloud/core";
 import type { BoundingBox, Vec3 } from "@voxelkloud/core";
-import type { PointCloudMetadata } from "./metadata.js";
+import type { PotreeMetadata } from "./metadata.js";
 import { fail } from "@voxelkloud/core";
-import type { PointCloudSource, PointCloudUrls, PotreeWarning, PointCloudWarningCode } from "./types.js";
+import type { PotreeSource, PotreeUrls, PotreeWarning, PotreeWarningCode } from "./types.js";
 import type { AttributeRole, PointAttribute, PointCloudTransportOptions } from "@voxelkloud/core";
 import {
   deepFreeze,
@@ -105,7 +105,7 @@ function sniffForeignFormat(m: Record<string, unknown>): void {
 
 /**
  * Validate an already-parsed `metadata.json` value and derive a
- * {@link PointCloudSource}.
+ * {@link PotreeSource}.
  *
  * Pure and synchronous: no network, no clock, no randomness, no globals beyond
  * `Object`/`Map`. Essentially all of this package's logic lives here, which is
@@ -114,8 +114,8 @@ function sniffForeignFormat(m: Record<string, unknown>): void {
  * another route — bundled, IndexedDB, a `File` input, `postMessage`.
  *
  * ```ts
- * const urls = resolvePointCloudUrls("https://cdn.example/autzen/");
- * const source = parsePointCloudSource(await res.json(), urls);
+ * const urls = resolvePotreeUrls("https://cdn.example/autzen/");
+ * const source = parsePotreeSource(await res.json(), urls);
  * source.bytesPerPoint;                                  // 35
  * source.attributesByName.get("gps-time")!.byteOffset;   // 21
  * ```
@@ -124,14 +124,14 @@ function sniffForeignFormat(m: Record<string, unknown>): void {
  *   v2 manifest is this function's entire job.
  * @throws {VoxelkloudError} `"unsupported-format"`, `"invalid-metadata"`.
  */
-export function parsePointCloudSource(
+export function parsePotreeSource(
   json: unknown,
-  urls: PointCloudUrls,
+  urls: PotreeUrls,
   options: PointCloudTransportOptions = {},
-): PointCloudSource {
+): PotreeSource {
   const warnings: PotreeWarning[] = [];
   const warn = (
-    code: PointCloudWarningCode,
+    code: PotreeWarningCode,
     path: string,
     message: string,
   ): void => {
@@ -503,7 +503,7 @@ export function parsePointCloudSource(
     }
   }
 
-  const metadata: PointCloudMetadata = {
+  const metadata: PotreeMetadata = {
     version,
     name,
     description,
@@ -517,7 +517,7 @@ export function parsePointCloudSource(
     encoding,
   };
 
-  const source: PointCloudSource = {
+  const source: PotreeSource = {
     metadata,
     urls,
     attributes,

@@ -7,7 +7,7 @@ import {
 } from "./__fixtures__/index.js";
 import { isVoxelkloudError } from "@voxelkloud/core";
 import { loadHierarchy } from "./hierarchy.js";
-import { parsePointCloudSource } from "./parse.js";
+import { parsePotreeSource } from "./parse.js";
 import { FAKE_URLS } from "./__fixtures__/index.js";
 
 const autzenBytes = () => new Uint8Array(loadFixtureHierarchy("autzen"));
@@ -197,7 +197,7 @@ describe("loadHierarchy: transport inheritance", () => {
   // request then 401s.
   it("inherits Authorization from the source transport", async () => {
     const t = makeTransport(autzenBytes());
-    const source = parsePointCloudSource(loadFixtureJson("autzen"), FAKE_URLS, {
+    const source = parsePotreeSource(loadFixtureJson("autzen"), FAKE_URLS, {
       fetch: t.fetch,
       requestInit: { headers: { Authorization: "Bearer secret" } },
     });

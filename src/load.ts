@@ -1,18 +1,18 @@
 import { VoxelkloudError } from "@voxelkloud/core";
 import type { LoadSourceOptions } from "@voxelkloud/core";
-import { parsePointCloudSource } from "./parse.js";
-import type { PointCloudSource } from "./types.js";
+import { parsePotreeSource } from "./parse.js";
+import type { PotreeSource } from "./types.js";
 import type { FetchLike, PointCloudTransportOptions } from "@voxelkloud/core";
-import { resolvePointCloudUrls } from "./urls.js";
-import type { ResolvePointCloudUrlsOptions } from "./urls.js";
+import { resolvePotreeUrls } from "./urls.js";
+import type { ResolvePotreeUrlsOptions } from "./urls.js";
 
 // The global fetch MUST be wrapped, not passed by reference — an unbound
 // `fetch` throws "Illegal invocation" in browsers.
 const defaultFetch: FetchLike = (input, init) => globalThis.fetch(input, init);
 
-export interface LoadPointCloudOptions
+export interface LoadPotreeOptions
   extends LoadSourceOptions,
-    ResolvePointCloudUrlsOptions {
+    ResolvePotreeUrlsOptions {
   /**
    * Aborts the manifest request only. Deliberately NOT retained on the returned
    * source — later hierarchy/point requests take their own signals. An abort
@@ -25,7 +25,7 @@ export interface LoadPointCloudOptions
  * Fetch and parse a Potree v2 `metadata.json`.
  *
  * ```ts
- * const source = await loadPointCloudSource("https://cdn.example/autzen/", {
+ * const source = await loadPotreeSource("https://cdn.example/autzen/", {
  *   requestInit: { headers: { Authorization: `Bearer ${token}` } },
  * });
  * console.log(source.metadata.points, source.bytesPerPoint); // 10653336 35
@@ -38,27 +38,27 @@ export interface LoadPointCloudOptions
  * manifest loading both impure and un-failable.) Loading the hierarchy is an
  * explicit, awaitable, cancellable call in Task 3.
  *
- * Equivalent to `parsePointCloudSource(json, resolvePointCloudUrls(input))`
+ * Equivalent to `parsePotreeSource(json, resolvePotreeUrls(input))`
  * with the fetching in between; call those directly when you already have the
  * bytes.
  *
  * @throws {VoxelkloudError} `"invalid-url"`, `"network-error"`,
  *   `"http-error"`, `"invalid-json"`, plus everything
- *   {@link parsePointCloudSource} throws.
+ *   {@link parsePotreeSource} throws.
  * @throws The caller-supplied signal's `AbortError`, unwrapped.
  */
-export async function loadPointCloudSource(
+export async function loadPotreeSource(
   input: string | URL,
-  options: LoadPointCloudOptions = {},
-): Promise<PointCloudSource> {
-  const urls = resolvePointCloudUrls(input, options);
+  options: LoadPotreeOptions = {},
+): Promise<PotreeSource> {
+  const urls = resolvePotreeUrls(input, options);
   const doFetch = options.fetch ?? defaultFetch;
 
   // The engine fetched this document to decide we were the right driver. Not
   // reusing it would make every sniffed load pay two round trips for one file.
   const probe = options.probe;
   if (probe !== undefined && probe.url === urls.metadata && probe.json !== undefined) {
-    return parsePointCloudSource(probe.json, urls, options);
+    return parsePotreeSource(probe.json, urls, options);
   }
 
   let response: Response;
@@ -132,7 +132,7 @@ export async function loadPointCloudSource(
     );
   }
 
-  return parsePointCloudSource(json, urls, {
+  return parsePotreeSource(json, urls, {
     fetch: doFetch,
     requestInit: options.requestInit,
   });

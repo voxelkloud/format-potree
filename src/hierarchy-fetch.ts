@@ -1,7 +1,7 @@
 // All HTTP for hierarchy.bin. INTERNAL.
 
 import { VoxelkloudError } from "@voxelkloud/core";
-import type { PointCloudSource } from "./types.js";
+import type { PotreeSource } from "./types.js";
 
 /** Internal sentinel: the whole-file prefetch exceeded its cap. Not an error. */
 export class PrefetchTooLarge extends Error {
@@ -21,7 +21,7 @@ export function isAbort(err: unknown): boolean {
 }
 
 function requestInitFor(
-  source: PointCloudSource,
+  source: PotreeSource,
   range: string | undefined,
   signal: AbortSignal | undefined,
 ): RequestInit {
@@ -57,7 +57,7 @@ export interface WholeFileResult {
  * this also removes any dependency on Range support.
  */
 export async function fetchWholeHierarchy(
-  source: PointCloudSource,
+  source: PotreeSource,
   maxBytes: number,
   signal: AbortSignal | undefined,
   onBytes: (n: number) => void,
@@ -150,7 +150,7 @@ function parseContentRangeTotal(header: string | null): number | undefined {
  * 200 with the entire file — can never be emitted.
  */
 export async function fetchChunk(
-  source: PointCloudSource,
+  source: PotreeSource,
   byteOffset: number,
   byteSize: number,
   maxAdoptBytes: number,

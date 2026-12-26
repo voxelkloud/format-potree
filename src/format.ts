@@ -1,9 +1,9 @@
 import type { PointCloudFormat, FormatProbe } from "@voxelkloud/core";
 import { loadHierarchy } from "./hierarchy.js";
-import { loadPointCloudSource } from "./load.js";
+import { loadPotreeSource } from "./load.js";
 import { openPotreePoints } from "./points-reader.js";
-import { resolvePointCloudUrls } from "./urls.js";
-import type { PointCloudSource } from "./types.js";
+import { resolvePotreeUrls } from "./urls.js";
+import type { PotreeSource } from "./types.js";
 
 /**
  * The Potree v2 driver, as a registry entry.
@@ -13,7 +13,7 @@ import type { PointCloudSource } from "./types.js";
  * position: it sniffs and loads through exactly the interface any other driver
  * implements.
  */
-export const potreeFormat: PointCloudFormat<PointCloudSource> = {
+export const potreeFormat: PointCloudFormat<PotreeSource> = {
   id: "potree-v2",
   label: "Potree v2",
 
@@ -27,10 +27,10 @@ export const potreeFormat: PointCloudFormat<PointCloudSource> = {
   },
 
   probeUrl(url) {
-    // `resolvePointCloudUrls` already handles both accepted inputs: a directory
+    // `resolvePotreeUrls` already handles both accepted inputs: a directory
     // and a metadata.json path. Anything that does not resolve is not ours.
     try {
-      return resolvePointCloudUrls(url).metadata;
+      return resolvePotreeUrls(url).metadata;
     } catch {
       return undefined;
     }
@@ -48,7 +48,7 @@ export const potreeFormat: PointCloudFormat<PointCloudSource> = {
     return o["hierarchy"] !== undefined || o["octreeDir"] !== undefined ? 3 : 2;
   },
 
-  load: (url, options) => loadPointCloudSource(url, options),
+  load: (url, options) => loadPotreeSource(url, options),
 
   openTree: (source, options) => loadHierarchy(source, { signal: options?.signal }),
 

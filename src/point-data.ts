@@ -3,13 +3,13 @@ import { decompressNodeBytes } from "./point-data-brotli.js";
 import { fetchNodeBytes } from "./point-data-fetch.js";
 import { createPointLayout } from "./point-data-layout.js";
 import type { DecodedPointData, LoadPointDataOptions, PointNodeRef, PointRecordLayout } from "./point-data-types.js";
-import type { PointCloudSource } from "./types.js";
+import type { PotreeSource } from "./types.js";
 
 /**
  * Fetch and decode one node's points.
  *
  * ```ts
- * const source = await loadPointCloudSource("https://cdn.example/autzen/");
+ * const source = await loadPotreeSource("https://cdn.example/autzen/");
  * const tree = await loadHierarchy(source);
  * const node = tree.nodeByName("r0")!;
  * const points = await loadPointData(source, node);
@@ -33,7 +33,7 @@ import type { PointCloudSource } from "./types.js";
  * @throws The caller-supplied signal's `AbortError`, unwrapped.
  */
 export async function loadPointData(
-  source: PointCloudSource,
+  source: PotreeSource,
   node: PointNodeRef,
   options: LoadPointDataOptions = {},
   layout: PointRecordLayout = createPointLayout(source, options),

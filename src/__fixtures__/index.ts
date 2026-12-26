@@ -7,8 +7,8 @@
 // present.
 
 import { readFileSync } from "node:fs";
-import { parsePointCloudSource } from "../parse.js";
-import type { PointCloudSource } from "../types.js";
+import { parsePotreeSource } from "../parse.js";
+import type { PotreeSource } from "../types.js";
 import type { PointCloudTransportOptions } from "@voxelkloud/core";
 
 export type FixtureName = "autzen" | "synthetic" | "brotli";
@@ -65,14 +65,14 @@ export function loadFixtureHierarchy(name: FixtureName): ArrayBuffer {
 }
 
 /**
- * A real Task 2 `PointCloudSource` over a fixture manifest, so hierarchy tests
+ * A real Task 2 `PotreeSource` over a fixture manifest, so hierarchy tests
  * exercise the actual `source.transport` path rather than a hand-built stub.
  */
 export function fixtureSource(
   name: FixtureName,
   transport?: PointCloudTransportOptions,
-): PointCloudSource {
-  return parsePointCloudSource(loadFixtureJson(name), FAKE_URLS, transport);
+): PotreeSource {
+  return parsePotreeSource(loadFixtureJson(name), FAKE_URLS, transport);
 }
 
 /** One vendored slice of a real octree.bin. */

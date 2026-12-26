@@ -10,8 +10,8 @@ import type { ChunkResult } from "./hierarchy-fetch.js";
 import { Node, makeRootNode, rootHalfDiagonal } from "./hierarchy-node.js";
 import type { ParseContext, Scratch } from "./hierarchy-parse.js";
 import { parseChunkInto } from "./hierarchy-parse.js";
-import type { CreateHierarchyOptions, ExpandOptions, HierarchyChunkRef, HierarchyNode, HierarchyNodeState, HierarchyOptions, HierarchyStats, LoadHierarchyOptions, PointCloudHierarchy } from "./hierarchy-types.js";
-import type { PointCloudSource, PotreeWarning, PointCloudWarningCode } from "./types.js";
+import type { CreateHierarchyOptions, ExpandOptions, HierarchyChunkRef, HierarchyNode, HierarchyNodeState, HierarchyOptions, HierarchyStats, LoadHierarchyOptions, PotreeHierarchy } from "./hierarchy-types.js";
+import type { PotreeSource, PotreeWarning, PotreeWarningCode } from "./types.js";
 
 const DEFAULT_MAX_PREFETCH_BYTES = 16 * 1024 * 1024;
 const DEFAULT_MAX_CONCURRENT = 8;
@@ -67,8 +67,8 @@ function stateOf(node: Node): HierarchyNodeState {
   return node.state;
 }
 
-class Hierarchy implements PointCloudHierarchy, ParseContext {
-  readonly source: PointCloudSource;
+class Hierarchy implements PotreeHierarchy, ParseContext {
+  readonly source: PotreeSource;
   readonly root: Node;
   readonly nodeList: Node[];
   readonly visitedChunks = new Set<number>();
@@ -98,10 +98,10 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
   private readonly inFlight = new Map<number, InFlight>();
   private readonly queue: InFlight[] = [];
   private active = 0;
-  private readonly emitted = new Set<PointCloudWarningCode>();
+  private readonly emitted = new Set<PotreeWarningCode>();
   private disposed = false;
 
-  constructor(source: PointCloudSource, options: CreateHierarchyOptions = {}) {
+  constructor(source: PotreeSource, options: CreateHierarchyOptions = {}) {
     this.source = source;
     this.root = makeRootNode(source);
     this.nodeList = [this.root];
@@ -181,16 +181,6 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
     return rootHalfDiagonal(this.root) / 2 ** level;
   }
 
-  /** @deprecated Renamed to {@link pointSpacingAt}. */
-  spacingAt(level: number): number {
-    return this.pointSpacingAt(level);
-  }
-
-  /** @deprecated Renamed to {@link boundingRadiusAt}. */
-  radiusAt(level: number): number {
-    return this.boundingRadiusAt(level);
-  }
-
   boundingBoxOf(node: HierarchyNode): BoundingBox {
     return {
       min: [node.minX, node.minY, node.minZ],
@@ -198,7 +188,7 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
     };
   }
 
-  warn(code: PointCloudWarningCode, path: string, message: string): void {
+  warn(code: PotreeWarningCode, path: string, message: string): void {
     // At most once per code: `warnings` is append-only over the tree's whole
     // life, so a corrupt file with 400k bad nodes would otherwise allocate 400k
     // warning objects. A warning is a signal, not an inventory.
@@ -580,13 +570,13 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
  * With `options.buffer` set to the whole of hierarchy.bin, the returned tree
  * never performs a request: `tryExpandSync` always succeeds. This is the pure,
  * synchronous entry point the test suite exercises, mirroring Task 2's
- * `parsePointCloudSource`.
+ * `parsePotreeSource`.
  */
 export function createHierarchy(
-  source: PointCloudSource,
+  source: PotreeSource,
   options: CreateHierarchyOptions = {},
-): PointCloudHierarchy {
-  return new Hierarchy(source, options) as unknown as PointCloudHierarchy;
+): PotreeHierarchy {
+  return new Hierarchy(source, options) as unknown as PotreeHierarchy;
 }
 
 /**
@@ -599,16 +589,16 @@ export function createHierarchy(
  * for the measured reasoning and the fallbacks.
  *
  * ```ts
- * const source = await loadPointCloudSource("https://cdn.example/autzen/");
+ * const source = await loadPotreeSource("https://cdn.example/autzen/");
  * const tree = await loadHierarchy(source);
  * tree.root.childMask;   // 255
  * tree.nodeCount;        // 257 after the root chunk
  * ```
  */
 export async function loadHierarchy(
-  source: PointCloudSource,
+  source: PotreeSource,
   options: LoadHierarchyOptions = {},
-): Promise<PointCloudHierarchy> {
+): Promise<PotreeHierarchy> {
   const h = new Hierarchy(source, options);
   const mode = options.prefetch ?? "auto";
   if (mode !== "never") {
@@ -618,5 +608,5 @@ export async function loadHierarchy(
     h.root,
     options.signal === undefined ? {} : { signal: options.signal },
   );
-  return h as unknown as PointCloudHierarchy;
+  return h as unknown as PotreeHierarchy;
 }

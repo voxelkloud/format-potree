@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { makeTransport } from "./__fixtures__/hierarchy-transport.js";
 import { fixtureSource, loadFixtureHierarchy } from "./__fixtures__/index.js";
 import { createHierarchy, loadHierarchy } from "./hierarchy.js";
-import type { HierarchyNode, PointCloudHierarchy } from "./hierarchy-types.js";
+import type { HierarchyNode, PotreeHierarchy } from "./hierarchy-types.js";
 
 const autzenBytes = () => new Uint8Array(loadFixtureHierarchy("autzen"));
 
@@ -34,7 +34,7 @@ async function streaming(
   return { h, t: bad, allRequests: requests };
 }
 
-function firstProxy(h: PointCloudHierarchy): HierarchyNode {
+function firstProxy(h: PotreeHierarchy): HierarchyNode {
   for (const n of h.nodes()) {
     if (n.state === "unexpanded" && n.chunk !== undefined) return n;
   }

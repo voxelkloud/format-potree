@@ -12,9 +12,9 @@
 
 export { potreeFormat } from "./format.js";
 
-export { loadPointCloudSource, loadPointCloudSource as loadPotreeSource } from "./load.js";
-export { parsePointCloudSource } from "./parse.js";
-export { resolvePointCloudUrls } from "./urls.js";
+export { loadPotreeSource } from "./load.js";
+export { parsePotreeSource } from "./parse.js";
+export { resolvePotreeUrls } from "./urls.js";
 export { createHierarchy, loadHierarchy } from "./hierarchy.js";
 export { createPointLayout } from "./point-data-layout.js";
 export {
@@ -37,8 +37,8 @@ export { childNodeName } from "./node-name.js";
 
 export type {
   HierarchyMetadata,
-  PointCloudEncoding,
-  PointCloudMetadata,
+  PotreeEncoding,
+  PotreeMetadata,
 } from "./metadata.js";
 
 export type {
@@ -73,15 +73,23 @@ export type {
   HierarchyOptions,
   HierarchyStats,
   LoadHierarchyOptions,
-  PointCloudHierarchy,
+  PotreeHierarchy,
 } from "./hierarchy-types.js";
 
-export type { ResolvePointCloudUrlsOptions } from "./urls.js";
-export type { LoadPointCloudOptions } from "./load.js";
+export type { ResolvePotreeUrlsOptions } from "./urls.js";
+export type { LoadPotreeOptions } from "./load.js";
 export type {
-  PointCloudSource,
-  PointCloudUrls,
-  PointCloudWarningCode,
+  PotreeSource,
+  PotreeUrls,
   PotreeWarning,
   PotreeWarningCode,
 } from "./types.js";
+
+// The renderer's tests still import these three under their old names. They go
+// away before 1.0, once those do.
+/** @deprecated Renamed to {@link parsePotreeSource}. */
+export { parsePotreeSource as parsePointCloudSource } from "./parse.js";
+/** @deprecated Renamed to {@link PotreeSource}. */
+export type { PotreeSource as PointCloudSource } from "./types.js";
+/** @deprecated Renamed to {@link PotreeHierarchy}. */
+export type { PotreeHierarchy as PointCloudHierarchy } from "./hierarchy-types.js";

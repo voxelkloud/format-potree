@@ -5,7 +5,7 @@ import type {
   PointCloudTreeBase,
 } from "@voxelkloud/core";
 import type { VoxelkloudError } from "@voxelkloud/core";
-import type { PointCloudSource, PotreeWarning } from "./types.js";
+import type { PotreeSource, PotreeWarning } from "./types.js";
 
 /**
  * Where a node is in the EXPANSION lifecycle. Deliberately about CHILDREN, not
@@ -51,7 +51,7 @@ export interface HierarchyFailure {
    * any `"range-request-unsupported"`, or a transient failure that exhausted
    * `maxAttempts`. Retrying a deterministic failure is precisely what produces
    * the reference's per-frame request storm, so it never happens implicitly;
-   * {@link PointCloudHierarchy.retry} is the only escape.
+   * {@link PotreeHierarchy.retry} is the only escape.
    */
   readonly retryAfter: number | undefined;
 }
@@ -194,7 +194,7 @@ export interface HierarchyNode extends PointCloudNode {
    * Axis-aligned bounds, as SIX FLAT SCALARS rather than `{min:[…],max:[…]}`.
    * One dereference instead of three on the LOD loop's hottest read, and one
    * object per node instead of three. Use
-   * {@link PointCloudHierarchy.boundingBoxOf} when you want a `BoundingBox` and
+   * {@link PotreeHierarchy.boundingBoxOf} when you want a `BoundingBox` and
    * are not in a per-frame loop.
    *
    * ABSOLUTE CRS UNITS — the same frame as `source.metadata.boundingBox` and
@@ -253,9 +253,9 @@ export interface HierarchyStats {
  * make the graph cyclic. That is deliberate and costs nothing — Task 4's decode
  * worker never needs the tree. Individual nodes ARE frozen once expanded.
  */
-export interface PointCloudHierarchy extends PointCloudTreeBase {
+export interface PotreeHierarchy extends PointCloudTreeBase {
   /** The Task 2 source. Every request goes through `source.transport`. */
-  readonly source: PointCloudSource;
+  readonly source: PotreeSource;
   /** Always present. `"expanded"` on return from `loadHierarchy`. */
   readonly root: HierarchyNode;
 
@@ -367,10 +367,6 @@ export interface PointCloudHierarchy extends PointCloudTreeBase {
    */
   readonly defaultScreenError?: number | undefined;
 
-  /** @deprecated Renamed to {@link pointSpacingAt}. */
-  spacingAt(level: number): number;
-  /** @deprecated Renamed to {@link boundingRadiusAt}. */
-  radiusAt(level: number): number;
   /** ALLOCATES a `BoundingBox`. For ergonomics and tests, not the frame loop. */
   boundingBoxOf(node: HierarchyNode): BoundingBox;
 
@@ -504,7 +500,7 @@ export interface LoadHierarchyOptions extends HierarchyOptions {
   /**
    * Aborts the request(s) `loadHierarchy` itself issues. Deliberately NOT
    * retained on the returned hierarchy — later expansions take their own
-   * signals, mirroring `LoadPointCloudOptions.signal`. Propagates as the
+   * signals, mirroring `LoadPotreeOptions.signal`. Propagates as the
    * original `DOMException`.
    */
   readonly signal?: AbortSignal;

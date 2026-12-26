@@ -1,5 +1,5 @@
 import { VoxelkloudError } from "@voxelkloud/core";
-import type { PointCloudUrls } from "./types.js";
+import type { PotreeUrls } from "./types.js";
 
 const HIERARCHY_FILE = "hierarchy.bin";
 const OCTREE_FILE = "octree.bin";
@@ -7,7 +7,7 @@ const METADATA_FILE = "metadata.json";
 
 const ALLOWED_PROTOCOLS = new Set(["http:", "https:", "file:"]);
 
-export interface ResolvePointCloudUrlsOptions {
+export interface ResolvePotreeUrlsOptions {
   /**
    * Base for resolving a relative `input`. Defaults to `document.baseURI` in a
    * browser. In Node there is no default, so a relative input without this
@@ -27,9 +27,9 @@ export interface ResolvePointCloudUrlsOptions {
  * produce identical results:
  *
  * ```ts
- * resolvePointCloudUrls("https://cdn.example/autzen/");
- * resolvePointCloudUrls("https://cdn.example/autzen");        // slash optional
- * resolvePointCloudUrls("https://cdn.example/autzen/metadata.json");
+ * resolvePotreeUrls("https://cdn.example/autzen/");
+ * resolvePotreeUrls("https://cdn.example/autzen");        // slash optional
+ * resolvePotreeUrls("https://cdn.example/autzen/metadata.json");
  * ```
  *
  * The trailing slash is optional by design: bare WHATWG resolution of
@@ -45,10 +45,10 @@ export interface ResolvePointCloudUrlsOptions {
  * @throws {VoxelkloudError} `"invalid-url"` — unparseable, relative with no
  *   base, or a protocol outside {http:, https:, file:}.
  */
-export function resolvePointCloudUrls(
+export function resolvePotreeUrls(
   input: string | URL,
-  options: ResolvePointCloudUrlsOptions = {},
-): PointCloudUrls {
+  options: ResolvePotreeUrlsOptions = {},
+): PotreeUrls {
   const raw = input instanceof URL ? input.href : String(input);
   const explicit = options.base;
   const base =
