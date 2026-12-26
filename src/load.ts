@@ -1,14 +1,13 @@
-import { VoxelkloudError } from "@voxelkloud/core";
+import { VoxelkloudError, createTransport } from "@voxelkloud/core";
 import type { LoadSourceOptions } from "@voxelkloud/core";
 import { parsePotreeSource } from "./parse.js";
 import type { PotreeSource } from "./types.js";
-import type { FetchLike, PointCloudTransportOptions } from "@voxelkloud/core";
+import type { PointCloudTransportOptions } from "@voxelkloud/core";
 import { resolvePotreeUrls } from "./urls.js";
 import type { ResolvePotreeUrlsOptions } from "./urls.js";
 
 // The global fetch MUST be wrapped, not passed by reference — an unbound
 // `fetch` throws "Illegal invocation" in browsers.
-const defaultFetch: FetchLike = (input, init) => globalThis.fetch(input, init);
 
 export interface LoadPotreeOptions
   extends LoadSourceOptions,
@@ -52,7 +51,7 @@ export async function loadPotreeSource(
   options: LoadPotreeOptions = {},
 ): Promise<PotreeSource> {
   const urls = resolvePotreeUrls(input, options);
-  const doFetch = options.fetch ?? defaultFetch;
+  const doFetch = createTransport(options).fetch;
 
   // The engine fetched this document to decide we were the right driver. Not
   // reusing it would make every sniffed load pay two round trips for one file.

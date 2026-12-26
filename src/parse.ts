@@ -1,7 +1,7 @@
 import { POINT_ATTRIBUTE_TYPE_SIZE, UNDECODABLE_ATTRIBUTE_TYPES, crsFromString, isPointAttributeTypeName } from "@voxelkloud/core";
 import type { BoundingBox, Vec3 } from "@voxelkloud/core";
 import type { PotreeMetadata } from "./metadata.js";
-import { fail } from "@voxelkloud/core";
+import { createTransport, fail } from "@voxelkloud/core";
 import type { PotreeSource, PotreeUrls, PotreeWarning, PotreeWarningCode } from "./types.js";
 import type { AttributeRole, PointAttribute, PointCloudTransportOptions } from "@voxelkloud/core";
 import {
@@ -46,8 +46,6 @@ const CUBIC_EPSILON = 1e-6;
  */
 const TIGHT_BOUNDS_EPSILON = 1e-2;
 
-const defaultFetch = (input: string, init?: RequestInit): Promise<Response> =>
-  globalThis.fetch(input, init);
 
 function roleFor(name: string): AttributeRole | undefined {
   if (POSITION_NAMES.has(name)) return "position";
@@ -538,10 +536,7 @@ export function parsePotreeSource(
       ? { crs: crsFromString(projection)! }
       : {}),
     warnings,
-    transport: {
-      fetch: options.fetch ?? defaultFetch,
-      requestInit: options.requestInit,
-    },
+    transport: createTransport(options),
   };
 
   // `attributesByName` is readonly by type only — a Map's contents cannot be
