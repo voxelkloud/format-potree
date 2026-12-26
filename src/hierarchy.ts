@@ -370,7 +370,11 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
         // An abort is a caller-side decision carrying zero information about
         // the resource: RELEASE, do not poison. A fast camera pan that
         // poisoned chunks would permanently blind subtrees.
-        if (stateOf(node) === "expanding") node.state = "unexpanded";
+        // Unless somebody else is still waiting for the same chunk: then it is
+        // still on its way.
+        if (stateOf(node) === "expanding" && entry.refs <= 1) {
+          node.state = "unexpanded";
+        }
         throw err;
       }
       if (stateOf(node) !== "failed") {
@@ -380,7 +384,7 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
     } finally {
       entry.refs--;
       if (entry.refs <= 0) {
-        this.inFlight.delete(key);
+        if (this.inFlight.get(key) === entry) this.inFlight.delete(key);
         const i = this.queue.indexOf(entry);
         if (i >= 0) this.queue.splice(i, 1);
         entry.controller.abort();
@@ -424,8 +428,9 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
       start = resolve;
     });
 
-    const promise = gate.then(() =>
-      fetchChunk(
+    const promise = gate.then(async () => {
+      controller.signal.throwIfAborted();
+      return fetchChunk(
         this.source,
         chunk.byteOffset,
         chunk.byteSize,
@@ -434,11 +439,11 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
         (n) => {
           this.bytesFetched += n;
         },
-      ).finally(() => {
-        this.active--;
-        this.pump();
-      }),
-    );
+      );
+    }).finally(() => {
+      this.active--;
+      this.pump();
+    });
 
     const entry: InFlight = { controller, promise, refs: 1, queued: true, start };
     // A rejection with zero current awaiters must never surface as an unhandled
@@ -523,10 +528,16 @@ class Hierarchy implements PointCloudHierarchy, ParseContext {
 
   dispose(reason?: unknown): void {
     this.disposed = true;
-    for (const entry of this.inFlight.values()) entry.controller.abort(reason);
+    const aborted =
+      reason ?? new DOMException("The hierarchy was disposed.", "AbortError");
+    for (const entry of this.inFlight.values()) entry.controller.abort(aborted);
     this.inFlight.clear();
-    this.queue.length = 0;
-    this.active = 0;
+    // A queued chunk never starts, and somebody may be awaiting it: open its
+    // gate, so it finds itself aborted and settles without a request.
+    for (const entry of this.queue.splice(0)) {
+      this.active++;
+      entry.start?.();
+    }
     for (const n of this.nodeList) {
       if (n.state === "expanding") n.state = "unexpanded";
     }

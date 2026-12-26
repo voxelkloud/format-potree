@@ -255,6 +255,21 @@ describe("hierarchy: dispose", () => {
     expect(h.nodeCount).toBe(257);
     expect(h.root.state).toBe("expanded");
   });
+
+  it("settles callers whose request had not started yet", async () => {
+    const { h, t } = await streaming({ hang: true }, { maxConcurrentChunkRequests: 1 });
+    const proxies = [...h.nodes()]
+      .filter((n) => n.state === "unexpanded" && n.chunk !== undefined)
+      .slice(0, 3);
+    expect(proxies).toHaveLength(3);
+    const waiting = Promise.allSettled(proxies.map((n) => h.expand(n)));
+    h.dispose();
+    for (const r of await waiting) {
+      expect(r).toMatchObject({ status: "rejected", reason: { name: "AbortError" } });
+    }
+    // The two that were queued never became requests.
+    expect(t.requests.length).toBeLessThanOrEqual(1);
+  });
 });
 
 describe("hierarchy: tryExpandSync", () => {

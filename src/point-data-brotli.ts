@@ -21,8 +21,10 @@ async function streamDecompress(input: Uint8Array): Promise<Uint8Array> {
   ).DecompressionStream;
   const stream = new Ctor("brotli");
   const writer = stream.writable.getWriter();
-  void writer.write(input);
-  void writer.close();
+  // A corrupt stream rejects these AND the read below. The read is the one that
+  // reports it; without a handler these would surface as unhandled rejections.
+  writer.write(input).catch(() => {});
+  writer.close().catch(() => {});
 
   const reader = stream.readable.getReader();
   const parts: Uint8Array[] = [];
